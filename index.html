@@ -195,7 +195,8 @@
   .equipo { padding: clamp(48px, 6vw, 72px) 0 clamp(40px, 5vw, 64px); background: #f2f2f2 url("assets/papel-blanco.jpg") center / cover; color: var(--negro); overflow: hidden; }
   .equipo .contenedor { width: min(1320px, 100% - 16px); }
   .equipo .titulo-seccion { position: relative; z-index: 0; text-align: center; font-size: clamp(50px, 11vw, 150px); line-height: .9; margin-bottom: clamp(20px, 3vw, 40px); }
-  .equipo__carrusel { --visibles: 3; position: relative; z-index: 1; overflow-x: clip; overflow-y: visible; }
+  .equipo__carrusel { --visibles: 4; position: relative; z-index: 1; overflow-x: clip; overflow-y: visible; }
+  @media (max-width: 900px) { .equipo__carrusel { --visibles: 3; } }
   @media (max-width: 600px) { .equipo__carrusel { --visibles: 2; } }
   .equipo__pista { display: flex; transition: transform .7s cubic-bezier(.65,0,.35,1); }
   .persona { flex: 0 0 calc(100% / var(--visibles)); padding: 0 4px; text-align: center; }
@@ -833,7 +834,7 @@
     .then(gente => {
       // Sin foto todavía: se muestra una silueta con el nombre y el rol
       document.getElementById("equipo-grid").innerHTML = gente.map((p, n) => `
-        <article class="persona${p.foto ? "" : " persona--sin-foto"}" style="--n:${Math.min(n, 3)}">
+        <article class="persona${p.foto ? "" : " persona--sin-foto"}" style="--n:${Math.min(n, 4)}">
           <div class="persona__foto">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : siluetaSvg}</div>
           <h3>${p.nombre}</h3>
           <p>${p.rol}</p>
@@ -848,15 +849,15 @@
     const pista = document.getElementById("equipo-grid");
     const total = pista.children.length;
     let i = 0, timer;
-    const visibles = () => parseInt(getComputedStyle(caja).getPropertyValue("--visibles")) || 3;
+    const visibles = () => parseInt(getComputedStyle(caja).getPropertyValue("--visibles")) || 4;
     function ir(n) {
       const max = Math.max(0, total - visibles());
       i = n > max ? 0 : n < 0 ? max : n;
       pista.style.transform = `translateX(-${i * (100 / visibles())}%)`;
     }
-    // Pasa cada 6 segundos, pero solo mientras la sección está a la vista.
+    // Pasa cada 15 segundos, pero solo mientras la sección está a la vista. Al llegar al final vuelve al inicio.
     let aLaVista = false;
-    function auto() { clearInterval(timer); if (aLaVista) timer = setInterval(() => ir(i + 1), 6000); }
+    function auto() { clearInterval(timer); if (aLaVista) timer = setInterval(() => ir(i + 1), 15000); }
     document.querySelectorAll(".eq-flecha").forEach(b => b.onclick = () => { ir(i + Number(b.dataset.dir)); auto(); });
     caja.addEventListener("mouseenter", () => clearInterval(timer));
     caja.addEventListener("mouseleave", auto);
