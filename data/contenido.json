@@ -118,5 +118,10 @@
     "video": "assets/verticales/pardo-alcance.mp4",
     "cliente": "Pardo Studio",
     "archivo": "PARDO ALCANCE.mp4"
+  },
+  {
+    "video": "assets/verticales/riica-recap-discurso.mp4",
+    "cliente": "RIICA",
+    "archivo": "RIICA RECAP DISCURSO.mp4"
   }
 ]
