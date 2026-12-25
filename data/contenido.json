@@ -123,5 +123,10 @@
     "video": "assets/verticales/riica-recap-discurso.mp4",
     "cliente": "RIICA",
     "archivo": "RIICA RECAP DISCURSO.mp4"
+  },
+  {
+    "video": "assets/verticales/satoshi-adopcion-cripto.mp4",
+    "cliente": "Satoshi Tango",
+    "archivo": "VE1-C0014-V-Adopción cripto LatAm.mp4"
   }
 ]
